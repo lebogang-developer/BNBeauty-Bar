@@ -252,6 +252,7 @@ const mobileProgressBar = document.getElementById("mobileProgressBar");
 /* =========================================
    BOOKING DATA
 ========================================= */
+
 let bookingData = {
   category: "",
   service: "",
