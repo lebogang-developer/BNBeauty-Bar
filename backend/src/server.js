@@ -16,9 +16,15 @@ app.disable("x-powered-by");
 
 app.use(helmet());
 
+const allowedOrigins = [
+  "http://127.0.0.1:5500",
+  "http://localhost:5500",
+  process.env.FRONTEND_ORIGIN,
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_ORIGIN,
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PATCH"],
   }),
 );
