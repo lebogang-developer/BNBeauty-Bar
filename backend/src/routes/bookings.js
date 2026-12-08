@@ -144,11 +144,11 @@ router.post("/", async (req, res) => {
 
     const conflicts = await pool.query(
       `SELECT id
-       FROM appointments
-       WHERE status IN ('CONFIRMED', 'COMPLETED')
-         AND appointment_start < $2::timestamp
-         AND appointment_end > $1::timestamp
-       LIMIT 1`,
+   FROM appointments
+   WHERE status IN ('PENDING', 'CONFIRMED')
+     AND appointment_start < $2::timestamp
+     AND appointment_end > $1::timestamp
+   LIMIT 1`,
       [appointmentStart, appointmentEnd],
     );
 
